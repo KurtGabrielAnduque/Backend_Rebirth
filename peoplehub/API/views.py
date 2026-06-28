@@ -17,22 +17,46 @@ from rest_framework import status
 # this is where we setup the get,post,delete, put, and patch api method
 # this method can be access with the help of url for routing of specific method to use
 # in our front end
-@api_view(['GET'])
-def singleobj(request):
-    # here we get a person with an ID of 1 in our database?
-    data = Person.objects.get(id=1)
 
-    # we serialized the data that we get from model and turn it to json format
-    serialized = PersonSerializer(data, many = False)
-    json_data = JSONRenderer().render(serialized.data)
-    # return the serialized data
-    # but for now we are just going to print it
+# since we use a ModelSerializer in our serializer.py
+# we just going to create a another if statement if the method use by the user is put
+# 
+@api_view(['GET','PUT'])
+def singleobj(request, id):
 
-    # this is the old method of viewing serilized reponse data
-    # return HttpResponse(json_data, content_type = "application/json")
+    try:
+        person = Person.objects.get(id = id)
 
-    # this is the new method of view serialized response data
-    return Response(serialized.data)
+    except Person.DoesNotExist:
+        return Response(status = status.HTTP_400_BAD_REQUEST)
+        
+    if request.method == 'PUT':
+        
+        deserialized = PersonSerializer(person, data = request.data)
+
+        if deserialized.is_valid():
+             deserialized.save()
+             return Response(deserialized.data)
+
+        return Response(deserialized.errors, status = status.HTTP_400_BAD_REQUEST)
+
+
+    # FOR GET
+    if request.method == 'GET':
+        # here we get a person with an ID of 1 in our database?
+        
+
+        # we serialized the data that we get from model and turn it to json format
+        serialized = PersonSerializer(person, many = False)
+        json_data = JSONRenderer().render(serialized.data)
+        # return the serialized data
+        # but for now we are just going to print it
+
+        # this is the old method of viewing serilized reponse data
+        # return HttpResponse(json_data, content_type = "application/json")
+
+        # this is the new method of view serialized response data
+        return Response(serialized.data)
 
 # then we setup the main urls in the main config folder
 # Doing a multiple rest api in a single function

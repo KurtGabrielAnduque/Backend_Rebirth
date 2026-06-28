@@ -23,3 +23,6 @@ class PersonSerializer(serializers.ModelSerializer):
         fields = ['name','age','city']
 
     
+    
+    
+    

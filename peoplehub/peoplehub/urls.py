@@ -20,5 +20,6 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     # here we are telling that "" url redirects to api folder urls.py
-    path('', include('API.urls'))
+    path('', include('API.urls')),
+    path('', include('tracker.urls'))
 ]

@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     # We should also include the local apps the we created
     # which is the API file or the API app
     'API',
+    'tracker',
     # this will power the api serializer and authentication
     'rest_framework'
 ]
