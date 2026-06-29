@@ -52,7 +52,7 @@ def device_list(request):
         return Response(deserialized.errors, status = status.HTTP_400_BAD_REQUEST)
 
 
-@api_view(['GET','PUT', 'DELETE'])
+@api_view(['GET','PUT', 'DELETE', "PATCH"])
 def devices(request, id):
     # get the specific id of device
     try:
@@ -93,6 +93,15 @@ def devices(request, id):
 
         return Response(deserialized.errors, status = status.HTTP_400_BAD_REQUEST)
     
+    elif request.method == 'PATCH':
+        deserialized = DeviceSerializers(device_id, data = request.data, partial = True)
+
+        if deserialized.is_valid():
+            deserialized.save()
+
+            return Response(deserialized.data, status = status.HTTP_201_CREATED)
+
+        return Response(deserialized.errors, status = status.HTTP_400_BAD_REQUEST)
 
     elif request.method == 'DELETE':
         # delete that specific device
